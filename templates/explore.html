@@ -1,0 +1,286 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore - Wayora</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-icon">🌸</div>
+
+        <div class="logo-text">
+          <h1>WAYORA</h1>
+          <p>Navigate Smart. Live Better.</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/explore" class="active">Explore</a>
+        <a href="/routes">Routes</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <!-- Right Side -->
+      <div class="nav-right">
+        <button class="theme-btn">🌙</button>
+        <a href="/login" class="signin-btn">
+    👤 &nbsp; Sign In
+</a>
+      </div>
+
+
+    </header>
+
+    <!-- EXPLORE HERO  -->
+
+    <section class="explore-hero">
+      <div class="hero-content">
+        <p class="discover">DISCOVER MORE</p>
+        <h1>Explore <span>Your City</span></h1>
+        <p>
+          Find amazing places, services, and experiences
+          <br />
+          around your city with wayora.
+        </p>
+      </div>
+
+      <!-- SEARCH BOX  -->
+
+      <div class="explore-search">
+        <div class="search-input">
+          📍
+          <input
+            type="text"
+            placeholder="Search for Places, areas, or landmarks....."
+          />
+        </div>
+        <select>
+          <option>All Categories</option>
+          <option>Restaurants</option>
+          <option>Parks</option>
+          <option>Hospitals</option>
+          <option>Hotels</option>
+        </select>
+
+        <button>🔍</button>
+      </div>
+    </section>
+
+    <!-- CATEGORIES  -->
+
+    <section class="categories">
+      <div class="category active-category">
+        <span>🍴</span>
+        <p>Restaurants</p>
+      </div>
+
+      <div class="category">
+        <span>📷</span>
+        <p>Tourist Spots</p>
+      </div>
+
+      <div class="category">
+        <span>🌳</span>
+        <p>Parks</p>
+      </div>
+
+      <div class="category">
+        <span>🛍️</span>
+        <p>Shopping</p>
+      </div>
+
+      <div class="category">
+        <span>🏥</span>
+        <p>Hospitals</p>
+      </div>
+
+      <div class="category">
+        <span>🛏️</span>
+        <p>Hotels</p>
+      </div>
+
+      <div class="category">
+        <span>🎓</span>
+        <p>Education</p>
+      </div>
+
+      <div class="category">
+        <span>🎟️</span>
+        <p>Entertainment</p>
+      </div>
+
+      <div class="category">
+        <span>🚌</span>
+        <p>Transport</p>
+      </div>
+
+      <div class="category">
+        <span>•••</span>
+        <p>Others</p>
+      </div>
+    </section>
+
+    <!-- MAIN EXPLORE CONTENT  -->
+
+    <section class="explore-main">
+      <!-- LEFT FILTER  -->
+
+      <aside class="filter-box">
+        <div class="filter-box">
+          <div class="filter-heading">
+            <h3>⚱ Filter Results</h3>
+            <span>Reset</span>
+          </div>
+
+          <div class="filter-section">
+            <h4>Distance</h4>
+
+            <label><input type="radio" name="distance" /> Withnin 1 km </label>
+
+            <label
+              ><input type="radio" name="distance" checked /> Within 5
+            </label>
+
+            <label> <input type="radio" name="distance" /> Within 10 km </label>
+
+            <label><input type="radio" name="distance" /> Any distance</label>
+          </div>
+
+          <div class="filter-section">
+            <h4>Rating</h4>
+
+            <label><input type="radio" name="rating" /> ⭐ 4.5 & above</label>
+
+            <label><input type="radio" name="rating" /> ⭐ 4 & above</label>
+
+            <label><input type="radio" name="rating" /> ⭐ 3.5 & above</label>
+          </div>
+
+          <div class="filter-section">
+            <h4>Price Range</h4>
+            <label><input type="checkbox" />Budget Friendly</label>
+
+            <label><input type="checkbox" />Moderate</label>
+
+            <label><input type="checkbox" />Premium</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER PLACES  -->
+      <div class="places-section">
+        <div class="places-header">
+          <div>
+            <h2>Popuar Places <span>✨</span></h2>
+            <p>Explore top-rated plcaes snd hideen gems in your city.</p>
+          </div>
+          <div class="sort">
+            Sort by:
+            <select>
+              <option>Most popular</option>
+              <option>Highest Rated</option>
+            </select>
+          </div>
+        </div>
+        <!-- PLACE GRID  -->
+
+       <div class="places-grid">
+
+  {% for place in places %}
+
+  <div class="popular-card">
+
+    <div class="card-image">
+
+      <img
+        src="{{ url_for('static', filename='images/' ~ place.image) }}"
+        alt="{{ place.name }}"
+      />
+
+      <span class="heart">♡</span>
+
+    </div>
+
+    <div class="card-info">
+
+      <span class="rating">
+        ⭐ {{ place.rating }}
+      </span>
+
+      <h3>{{ place.name }}</h3>
+
+      <p>
+        📍 {{ place.category }}
+        &nbsp; • &nbsp;
+        {{ place.location }}
+      </p>
+
+      <small>
+        📍 {{ place.distance }}
+      </small>
+
+      <a href="{{ url_for('place_details', place_id=place.id) }}">
+        View Details →
+      </a>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+</div>  
+      </div> <!-- CLOSE PLACES SECTION -->
+
+</div>
+      <!-- RIGHT SIDE -->
+      <aside class="explore-side">
+        <div class="side-card map-card">
+          <span>📍</span>
+          <h3>Explore on Map</h3>
+
+          <p>See all places around on an interactive map.</p>
+
+          <button>Open Map→</button>
+        </div>
+
+        <div class="side-card text-card">
+          <h2>
+            Let's <br />
+            Explore!
+          </h2>
+
+          <p>
+            Every corner <br />
+            has a story.
+          </p>
+        </div>
+
+        <div class="side-card quote-card">
+          <p>
+            “Same city,<br />
+            new discoveries.”
+          </p>
+        </div>
+        <div class="side-card good-card">
+          <span>🌷</span>
+          <p>
+            Good <br />
+            Places,<br />
+            Better <br />
+            Days.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </body>
+</html>

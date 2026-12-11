@@ -1,0 +1,185 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore - Wayora</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- navbar -->
+    <header class="navbar">
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-icon">🌸</div>
+
+        <div class="logo-text">
+          <h1>WAYORA</h1>
+          <p>Navigate Smart. Live Better.</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/routes">Routes</a>
+        <a href="/about">About Us</a>
+        <a href="/contact" class="active">Contact</a>
+      </nav>
+      <!-- RIGHT SIDE -->
+      <div class="nav-right">
+        <button classbutt="theme-btn">🌙</button>
+        <a href="/login" class="signin-btn"> 👤 &nbsp; Sign In </a>
+      </div>
+    </header>
+
+    <!-- CONTACT HERO -->
+
+    <section class="contact-hero">
+      <div class="contact-hero-content">
+        <h1>Contact Us ♡</h1>
+
+        <p>We'd Love to Hear From You!</p>
+
+        <div class="breadcrumb">
+          <a href="/">⌂ Home</a>
+          <span>›</span>
+          <span>Contact Us</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact-section">
+      <!-- LEFT SIDE -->
+      <div class="contact-info">
+        <span class="contact-tag">♡ Get in Touch</span>
+
+        <h2>Let's Talk About Your Journey!</h2>
+
+        <p>
+          Have a question, suggestion or feedback? We'd love to hear from you.
+          Connect with us and let's make city exploration better.
+        </p>
+
+        <div class="contact-item">
+          <span>📍</span>
+          <div>
+            <h3>Our Location</h3>
+            <p>Bikaner, Rajasthan, India</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>✉️</span>
+          <div>
+            <h3>Email Us</h3>
+            <p>Contact Wayora</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>🌐</span>
+          <div>
+            <h3>Website</h3>
+            <p>www.wayora.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE FORM -->
+      <div class="contact-form-card">
+        <h2>Send Us a Message ♡</h2>
+
+        <form action="#" method="POST">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name" required />
+
+          <label>Email Address</label>
+          <input type="email" placeholder="Enter your email" required />
+
+          <label>Subject</label>
+          <input type="text" placeholder="What's this about?" required />
+
+          <label>Your Message</label>
+          <textarea
+            rows="5"
+            placeholder="Write your message here..."
+            required
+          ></textarea>
+
+          <button type="submit">Send Message →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LOCATION MAP -->
+
+    <section class="contact-map">
+      <div class="map-heading">
+        <span>📍 Find Us</span>
+        <h2>Explore Bikaner With Wayora</h2>
+        <p>Discover the city and find your way around.</p>
+      </div>
+
+      <iframe
+        src="https://www.google.com/maps?q=Bikaner,Rajasthan,India&output=embed"
+        width="100%"
+        height="350"
+        style="border: 0; border-radius: 20px"
+        loading="lazy"
+        allowfullscreen
+      >
+      </iframe>
+    </section>
+    <!-- CONTACT -->
+
+    <!-- WAYORA FOOTER -->
+
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- BRAND -->
+        <div class="footer-brand">
+          <h2>🌸 WAYORA</h2>
+          <p>Navigate Smart. Live Better.</p>
+          <p>Making city exploration easier, smarter and more enjoyable.</p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <a href="/">Home</a>
+          <a href="/explore">Explore</a>
+          <a href="/routes">Routes</a>
+          <a href="/about">About Us</a>
+          <a href="/contact">Contact</a>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="footer-links">
+          <h3>Our Services</h3>
+          <a href="/explore">Nearby Places</a>
+          <a href="/routes">Smart Navigation</a>
+          <a href="/routes">Route Planning</a>
+          <a href="/explore">City Exploration</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-contact">
+          <h3>Get in Touch</h3>
+          <a href="/contact">✉ Contact Us</a>
+          <p>📍 Bikaner, Rajasthan</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 WAYORA. All Rights Reserved.</p>
+        <p>Made with ♡ for smarter journeys.</p>
+      </div>
+    </footer>
+  </body>
+</html>

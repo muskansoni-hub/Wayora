@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Routes | Wayora</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo-section">
+        <div class="logo-icon">🌸</div>
+
+        <div class="logo-text">
+          <h1>WAYORA</h1>
+          <p>Navigate Smart. Live Better.</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/routes" class="active">Routes</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="theme-btn">🌙</button>
+        <a href="/login" class="signin-btn"> 👤 &nbsp; Sign In </a>
+      </div>
+    </header>
+
+    <!-- ROUTES HERO SECTION -->
+    <section class="routes-hero">
+      <div class="routes-hero-content">
+        <span>EXPLORE BIKANER SMARTER</span>
+        <h1>Find Your Best Route</h1>
+        <p>Discover the easiest way to reach your destination in Bikaner.</p>
+      </div>
+    </section>
+
+    <!-- ROUTE DASHBOARD -->
+
+    <section class="route-dashboard">
+      <!-- LEFT: PLAN YOUR ROUTE -->
+      <div class="planner-card">
+        <h2>📍 Plan Your Route</h2>
+
+        <label>From</label>
+        <select id="fromLocation">
+          <option value="">Select Starting Point</option>
+          {% for place in places %}
+          <option value="{{ place.name }}, {{ place.location }}, Rajasthan">
+            {{ place.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label>To</label>
+        <select id="toLocation">
+          <option value="">Select Destination</option>
+          {% for place in places %}
+          <option value="{{ place.name }}, {{ place.location }}, Rajasthan">
+            {{ place.name }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <h3>Travel Mode</h3>
+
+        <div class="travel-options">
+          <button
+            type="button"
+            class="mode-btn active"
+            onclick="selectMode('driving', this)"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            onclick="selectMode('driving', this)"
+          >
+            🚗 Car
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            onclick="selectMode('bicycling', this)"
+          >
+            🏍️ Bike
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            onclick="selectMode('walking', this)"
+          >
+            🚶 Walk
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            onclick="selectMode('transit', this)"
+          >
+            🚌 Public
+          </button>
+        </div>
+
+        <h3>Route Preferences</h3>
+
+        <label> <input type="checkbox" id="avoidTolls" /> Avoid Tolls </label>
+        <label>
+          <input type="checkbox" id="avoidHighways" /> Avoid Highways
+        </label>
+        <label>
+          <input type="checkbox" id="ecoFriendly" /> Eco Friendly Route
+        </label>
+        <label>
+          <input type="checkbox" id="wheelchairAccessible" /> Wheelchair
+          Accessible
+        </label>
+
+        <button class="find-route-btn" type="button" onclick="findRoute()">
+          Find Routes →
+        </button>
+      </div>
+
+      <!-- CENTER: SUGGESTED ROUTES -->
+      <div class="suggested-card">
+        <h2>🛣️ Suggested Routes</h2>
+
+        {% for place in places %} {% if place.category == 'Attraction' %}
+        <div class="suggested-route">
+          <span class="route-tag">BIKANER TOURIST ROUTE</span>
+
+          <h3>📍 Bikaner</h3>
+          <p>↓</p>
+          <h3>🏛️ {{ place.name }}</h3>
+
+          <p>{{ place.description }}</p>
+
+          <button
+            type="button"
+            onclick="openSuggestedRoute('Bikaner, Rajasthan', '{{ place.name }}')"
+          >
+            View Route →
+          </button>
+        </div>
+        {% endif %} {% endfor %}
+      </div>
+
+      <!-- RIGHT: MAP -->
+      <div class="map-card">
+        <h2>Map</h2>
+        <p>Bikaner Route Map</p>
+        <iframe
+          src="https://www.google.com/maps?q=Bikaner,Rajasthan&output=embed"
+          width="100%"
+          height="400"
+          style="border: 0; border-radius: 15px"
+          loading="lazy"
+          allowfullscreen
+        >
+        </iframe>
+      </div>
+    </section>
+    <script>
+      let selectedMode = "driving";
+
+      function selectMode(mode, button) {
+        selectedMode = mode;
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      }
+
+      function findRoute() {
+        let from = document.getElementById("fromLocation").value.trim();
+        let to = document.getElementById("toLocation").value.trim();
+
+        if (to === "") {
+          alert("Please enter your destination!");
+          return;
+        }
+
+        let url = "https://www.google.com/maps/dir/?api=1";
+
+        if (from !== "") {
+          url += "&origin=" + encodeURIComponent(from);
+        }
+
+        url += "&destination=" + encodeURIComponent(to);
+        url += "&travelmode=" + selectedMode;
+
+        window.open(url, "_blank");
+      }
+      function openSuggestedRoute(from, to) {
+        let url = "https://www.google.com/maps/dir/?api=1";
+
+        url += "&origin=" + encodeURIComponent(from + ", Bikaner, Rajasthan");
+        url +=
+          "&destination=" + encodeURIComponent(to + ", Bikaner, Rajasthan");
+        url += "&travelmode=driving";
+
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>

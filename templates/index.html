@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wayora - Smart City Navigation</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-icon">🌸</div>
+
+        <div class="logo-text">
+          <h1>WAYORA</h1>
+          <p>Navigate Smart. Live Better.</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="/explore">Explore</a>
+        <a href="/routes">Routes</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <!-- Right Side -->
+      <div class="nav-right">
+        <button class="theme-btn">🌙</button>
+
+        <a href="/login" class="signin-btn"> 👤 &nbsp; Sign In </a>
+      </div>
+    </header>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🗺️&nbsp; Smart City Navigation</div>
+
+        <!-- Heading  -->
+        <h2>
+          Navigate Your City,
+          <br />
+          <span>Beautifully.</span>
+        </h2>
+
+        <!-- Description -->
+        <p class="hero-description">
+          Wayora helps you find the best routes, places and services around your
+          city – all in one place.
+        </p>
+
+        <!-- Search Box -->
+        <div class="search-box">
+          <div class="search-input">
+            📍
+            <span> Where do you want to go? </span>
+          </div>
+
+          <div class="category-select">
+            All Categories
+
+            <span> ⌄ </span>
+          </div>
+
+          <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="popular-searches">
+          <span class="popular-title"> Popular Searches: </span>
+
+          <button>Hospitals</button>
+
+          <button>Restaurants</button>
+
+          <button>Metro</button>
+
+          <button>Parks</button>
+
+          <button>Attractions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FEATURE CARDS
+    ========================== -->
+
+    <section class="features">
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="feature-icon pink">📍</div>
+
+        <div>
+          <h3>Smart Routes</h3>
+
+          <p>Find the fastest & easiest routes.</p>
+
+          <span class="arrow"> → </span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="feature-icon purple">📌</div>
+
+        <div>
+          <h3>Explore Places</h3>
+
+          <p>Discover top places near you.</p>
+
+          <span class="arrow"> → </span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="feature-icon orange">🚌</div>
+
+        <div>
+          <h3>Live Transit</h3>
+
+          <p>Real-time public transport info.</p>
+
+          <span class="arrow"> → </span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="feature-card">
+        <div class="feature-icon green">🛡️</div>
+
+        <div>
+          <h3>Emergency</h3>
+
+          <p>Quick access to help when needed.</p>
+
+          <span class="arrow"> → </span>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="feature-card">
+        <div class="feature-icon blue">🏛️</div>
+
+        <div>
+          <h3>City Services</h3>
+
+          <p>All important city services at one place.</p>
+
+          <span class="arrow"> → </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         EXPLORE SECTION
+    ========================== -->
+
+    <section class="explore-section">
+      <div class="explore-heading">
+        <div>
+          <h2>Explore Your City 🌸</h2>
+
+          <p>What are you looking for today?</p>
+        </div>
+
+        <a href="#" class="view-all"> View All → </a>
+      </div>
+
+      <!-- Category Cards -->
+
+      <div class="category-cards">
+        <!-- Restaurant -->
+        <div class="category-card restaurant">
+          <div class="overlay"></div>
+
+          <div class="category-content">
+            <span> 🍴 </span>
+
+            <h3>Restaurants</h3>
+          </div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="category-card hotel">
+          <div class="overlay"></div>
+
+          <div class="category-content">
+            <span> 🛏️ </span>
+
+            <h3>Hotels</h3>
+          </div>
+        </div>
+
+        <!-- Parks -->
+        <div class="category-card park">
+          <div class="overlay"></div>
+
+          <div class="category-content">
+            <span> 🌳 </span>
+
+            <h3>Parks</h3>
+          </div>
+        </div>
+
+        <!-- Shopping -->
+        <div class="category-card shopping">
+          <div class="overlay"></div>
+
+          <div class="category-content">
+            <span> 🛍️ </span>
+
+            <h3>Shopping</h3>
+          </div>
+        </div>
+
+        <!-- Attractions -->
+        <div class="category-card attractions">
+          <div class="overlay"></div>
+
+          <div class="category-content">
+            <span> 📸 </span>
+
+            <h3>Attractions</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FLOATING BUTTONS
+    ========================== -->
+
+    <div class="floating-menu">
+      <button class="float-btn sos">
+        🚨
+
+        <span> SOS </span>
+      </button>
+
+      <button class="float-btn navigate">
+        ➤
+
+        <span> Navigate </span>
+      </button>
+
+      <button class="float-btn help">
+        💬
+
+        <span> Help </span>
+      </button>
+    </div>
+  </body>
+</html>
