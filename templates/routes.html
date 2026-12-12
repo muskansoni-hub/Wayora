@@ -135,7 +135,7 @@
       <div class="suggested-card">
         <h2>🛣️ Suggested Routes</h2>
 
-        {% for place in places %} {% if place.category == 'Attraction' %}
+        {% if 'attraction' in place.category|lower %}
         <div class="suggested-route">
           <span class="route-tag">BIKANER TOURIST ROUTE</span>
 
