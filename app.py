@@ -173,6 +173,7 @@ def get_places_data():
         return get_demo_places()
 
 
+
 # ROUTES 
 
 routes = [
