@@ -35,7 +35,7 @@ def contact():
 
 @app.route("/login")
 def login():
-    return render_template("login.html")
+    return render_template("demo_login.html")
 
 @app.route("/demo-login")
 def demo_login():
@@ -43,40 +43,11 @@ def demo_login():
 
 
 # SIGN UP
-
 @app.route("/signup", methods=["POST"])
 def signup():
+    return "This is a read-only demo. Registration is disabled."
 
-    full_name = request.form.get("full_name", "").strip()
-    email = request.form.get("email", "").strip().lower()
-    password = request.form.get("password", "")
 
-    if not full_name or not email or not password:
-        return "Please fill all fields!"
-
-    if len(password) < 8:
-        return "Password must be at least 8 characters!"
-
-    password_hash = generate_password_hash(password)
-
-    conn = get_db_connection()
-    cursor = conn.cursor()
-
-    try:
-        cursor.execute(
-            "INSERT INTO users (full_name, email, password_hash) VALUES (%s, %s, %s)",
-            (full_name, email, password_hash)
-        )
-
-        conn.commit()
-        return "Account created successfully!"
-
-    except mysql.connector.IntegrityError:
-        return "This email is already registered!"
-
-    finally:
-        cursor.close()
-        conn.close()
 
 
 @app.route("/explore")
