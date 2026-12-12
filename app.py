@@ -20,20 +20,10 @@ def get_db_connection():
 
  
 # HOME PAGE
-
 @app.route("/routes")
 def routes_page():
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
-
-    cursor.execute("SELECT * FROM places")
-    places = cursor.fetchall()
-
-    cursor.close()
-    conn.close()
-
+    places = get_places_data()
     return render_template("routes.html", places=places)
-
 
 @app.route("/about")
 def about():
@@ -91,35 +81,18 @@ def signup():
 
 @app.route("/explore")
 def explore():
-   
-   conn = get_db_connection()
-   cursor = conn.cursor(dictionary=True)
-
-   cursor.execute("SELECT * FROM places")
-   places = cursor.fetchall()
-
-   cursor.close()
-   conn.close()
-
-   return  render_template("explore.html", places=places)
+    places = get_places_data()
+    return render_template("explore.html", places=places)
 
 
 #PLACE DETAILS
 @app.route("/place/<int:place_id>")
 def place_details(place_id):
-
-    db = get_db_connection()
-    cursor = db.cursor(dictionary=True)
-
-    cursor.execute(
-        "SELECT * FROM places WHERE id = %s",
-        (place_id,)
+    places = get_places_data()
+    place = next(
+        (p for p in places if p["id"] == place_id),
+        None
     )
-
-    place = cursor.fetchone()
-
-    cursor.close()
-    db.close()
 
     if place:
         return render_template("place_details.html", place=place)
@@ -129,39 +102,105 @@ def place_details(place_id):
 # SHOW ALL PLACES 
 @app.route("/places")
 def get_places():
-     conn = get_db_connection()
-     cursor = conn.cursor(dictionary=True)
-
-     cursor.execute("SELECT * FROM places")
-     places = cursor.fetchall()
-
-     cursor.close()
-     conn.close()
-
-     return jsonify(places)
+    return jsonify(get_places_data())
 
 
-# SEARCH PLACES 
-
+# SEARCH PLACES  
 @app.route("/search")
 def search_places():
+    query = request.args.get("q", "").lower()
 
-    query = request.args.get("q", "")
+    places = get_places_data()
 
-    db = get_db_connection()
-    cursor = db.cursor(dictionary=True)
-
-    cursor.execute(
-        "SELECT * FROM places WHERE name LIKE %s",
-        ("%" + query + "%",)
-    )
-
-    results = cursor.fetchall()
-
-    cursor.close()
-    db.close()
+    results = [
+        place for place in places
+        if query in place["name"].lower()
+    ]
 
     return jsonify(results)
+
+
+
+def get_demo_places():
+    return [
+        {
+            "id": 1, "name": "Junagarh Fort",
+            "description": "Explore the beautiful historic fort of Bikaner.",
+            "category": "Attractions", "address": "Bikaner, Rajasthan",
+            "image": "attractionns image.jpg", "rating": 4.5,
+            "location": "Bikaner", "distance": "4.1 km"
+        },
+        {
+            "id": 2, "name": "Central Park",
+            "description": "A peaceful place to relax and enjoy nature.",
+            "category": "Park", "address": "Bikaner, Rajasthan",
+            "image": "park image.jpg", "rating": 4.2,
+            "location": "Bikaner", "distance": "2 km"
+        },
+        {
+            "id": 3, "name": "Hotel",
+            "description": "Find comfortable accommodation in Bikaner.",
+            "category": "Hotel", "address": "Bikaner, Rajasthan",
+            "image": "hotel image.jpg", "rating": 4.0,
+            "location": "Bikaner", "distance": "3 km"
+        },
+        {
+            "id": 4, "name": "Restaurant",
+            "description": "Discover places to enjoy delicious food.",
+            "category": "Restaurant", "address": "Bikaner, Rajasthan",
+            "image": "restaurant image.jpg", "rating": 4.2,
+            "location": "Bikaner", "distance": "2 km"
+        },
+        {
+            "id": 5, "name": "Shopping",
+            "description": "Explore shopping destinations in the city.",
+            "category": "Shopping", "address": "Bikaner, Rajasthan",
+            "image": "shopping image.jpg", "rating": 4.0,
+            "location": "Bikaner", "distance": "3 km"
+        },
+        {
+            "id": 6, "name": "Laxmi Niwas Palace",
+            "description": "Visit the magnificent palace in Bikaner.",
+            "category": "Attractions", "address": "Bikaner, Rajasthan",
+            "image": "attractionns image.jpg", "rating": 4.5,
+            "location": "Bikaner", "distance": "5 km"
+        },
+        {
+            "id": 7, "name": "Bhandasar Jain Temple",
+            "description": "Explore the historic Jain temple.",
+            "category": "Attractions", "address": "Bikaner, Rajasthan",
+            "image": "attractionns image.jpg", "rating": 4.5,
+            "location": "Bikaner", "distance": "3 km"
+        },
+        {
+            "id": 8, "name": "Shiv Bari Temple",
+            "description": "Visit a famous temple in Bikaner.",
+            "category": "Attractions", "address": "Bikaner, Rajasthan",
+            "image": "attractionns image.jpg", "rating": 4.2,
+            "location": "Bikaner", "distance": "6 km"
+        },
+        {
+            "id": 9, "name": "Gajner Palace",
+            "description": "Discover the beautiful heritage palace.",
+            "category": "Attractions", "address": "Gajner, Bikaner",
+            "image": "attractionns image.jpg", "rating": 4.4,
+            "location": "Bikaner", "distance": "30 km"
+        }
+    ]
+
+
+def get_places_data():
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM places")
+        places = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        return places
+    except Exception:
+        return get_demo_places()
+
 
 # ROUTES 
 
