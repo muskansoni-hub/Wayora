@@ -47,6 +47,10 @@ def contact():
 def login():
     return render_template("login.html")
 
+@app.route("/demo-login")
+def demo_login():
+    return render_template("demo_login.html")
+
 
 # SIGN UP
 
